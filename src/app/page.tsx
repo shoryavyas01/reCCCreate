@@ -5,8 +5,6 @@ import BotanicalMotif from "@/components/BotanicalMotif";
 import FlowerJourney from "@/components/FlowerJourney";
 import TempleCards from "@/components/TempleCards";
 import { getTemples } from "@/lib/data";
-import { publishedImpact } from "@/lib/impact";
-import { formatDate, formatKg } from "@/lib/format";
 
 export const metadata = pageMetadata('Rangoli colour & flower compost in Jaipur', 'ReCCCreate is a student venture at Dharav High School, Bhankrota, Jaipur, recycling temple flowers into rangoli colour and flower compost.', '/');
 
@@ -20,10 +18,6 @@ const questions = [
 
 export default async function Home() {
   const temples = await getTemples();
-  const tiles = [
-    { value: formatKg(publishedImpact.flowersRecycledKg), unit: "kg", label: "Flowers collected & recycled" },
-    { value: publishedImpact.rangoliPackets.toLocaleString("en-IN"), unit: "packets", label: "Rangoli colour made" },
-  ];
   return <>
     <section className="hero-section">
       <div className="container-site hero-grid">
@@ -62,13 +56,6 @@ export default async function Home() {
       </div>
       <p className="art-note mt-4">Rangoli colour and temple flower compost. Product details and availability are in the shop.</p>
     </div></section>
-
-    <section className="section-tight" data-reveal aria-labelledby="impact-heading"><div className="container-site"><div className="impact-panel">
-      <BotanicalMotif className="impact-flower" />
-      <div className="impact-intro"><p className="eyebrow eyebrow-light mb-5">Our progress</p><h2 id="impact-heading">Collected.<br /><em>Made useful again.</em></h2><p className="impact-copy mt-5">Temple flowers recycled and rangoli colour packed by our student team.</p></div>
-      <ul className="impact-stats">{tiles.map((tile, i) => <li key={tile.label} className="impact-stat"><span className="impact-index">0{i + 1}</span><p className="impact-value">{tile.value} <small>{tile.unit}</small></p><p className="impact-label">{tile.label}</p></li>)}</ul>
-      <p className="impact-footnote">Project totals updated {formatDate(publishedImpact.updatedOn)}.</p>
-    </div></div></section>
 
     <section className="section temples-section" data-reveal aria-labelledby="temples-heading"><div className="container-site">
       <div className="section-heading"><div><p className="eyebrow mb-4">A local circle of care</p><h2 id="temples-heading">Our temple <span className="display-accent">partners.</span></h2><p className="body-copy mt-4 max-w-xl">The Jaipur temples connected with our flower collection journey.</p></div><Link href="/contact" className="btn btn-secondary">Become a partner </Link></div>
