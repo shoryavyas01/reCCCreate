@@ -25,8 +25,6 @@ npm audit
 
 Home, Our story/process/team, Shop, Phool Mitra and Contact. Policies are available at `/privacy`, `/terms` and `/returns` and linked in every footer and the relevant forms. Public tracing and QR generation are removed. Previous `/trace` URLs permanently redirect to the shop so older printed links do not lead to a broken page.
 
-The homepage publishes the team-supplied totals of 467 kg of flowers collected/recycled and 560 rangoli colour packets. These figures are maintained in `src/lib/impact.ts` and are separate from internal batch records.
-
 ## Product catalogue
 
 `src/lib/catalogue.ts` supplies the three branded products, stable product slugs, ingredients and packaging images. Kesar Kyari and Sunheri Subah rangoli colours have MRP ₹20; Temple Bloom flower compost has MRP ₹50. The Kesar Kyari back label has a corrected ₹20 asset with a new filename. Details of the pack pictured are not a promise that every future pack has the same manufacturing date.
