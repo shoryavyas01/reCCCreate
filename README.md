@@ -27,7 +27,7 @@ Home, Our story/process/team, Shop, Phool Mitra and Contact. Policies are availa
 
 ## Product catalogue
 
-`src/lib/catalogue.ts` supplies the three branded products, stable product slugs, ingredients and packaging images. Kesar Kyari and Sunheri Subah rangoli colours have MRP ₹40 for 100 g; Temple Bloom flower compost has MRP ₹70 for 1,000 g. Supabase product records named Gulal are normalised to ₹60 for 200 g. These published prices and pack sizes override older database values on the public site and in order validation. Details of the pack pictured are not a promise that every future pack has the same manufacturing date.
+`src/lib/catalogue.ts` supplies the three branded products, stable product slugs, ingredients and packaging images. Kesar Kyari and Sunheri Subah rangoli colours have MRP ₹40 for 100 g; Temple Bloom flower compost has MRP ₹70 for 1,000 g. A future Supabase product record named Gulal will be normalised to ₹60 for 200 g. These published prices and pack sizes override older database values on the public site and in order validation. Details of the pack pictured are not a promise that every future pack has the same manufacturing date.
 
 Without a database, the site uses the published catalogue. When a configured catalogue fails to load, the public site remains usable with this fallback. Internal database IDs and the legacy `gulaal` category key remain compatible with existing records; public copy uses rangoli colour. The known branded product prices follow the published catalogue.
 

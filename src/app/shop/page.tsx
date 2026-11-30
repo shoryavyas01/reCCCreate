@@ -4,7 +4,7 @@ import { getProducts } from "@/lib/data";
 import { sheetConfigured } from "@/lib/sheet";
 import { shopFilter } from "@/lib/products";
 
-export const metadata = pageMetadata('Shop rangoli colour & flower compost', 'Explore rangoli colour at ₹40 per 100 g, Gulal at ₹60 per 200 g, and flower manure at ₹70 per 1,000 g. Enquire with our Jaipur student team.', '/shop');
+export const metadata = pageMetadata('Shop rangoli colour & flower compost', 'Explore Kesar Kyari and Sunheri Subah rangoli colours at ₹40 per 100 g, and Temple Bloom flower compost at ₹70 per 1,000 g. Enquire with our Jaipur student team.', '/shop');
 export const revalidate = 60;
 
 export default async function Shop({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
