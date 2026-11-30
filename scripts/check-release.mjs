@@ -79,7 +79,7 @@ try {
     assert.ok(!(await response.text()).includes('setup'));
   }
   const shop = documents.get('/shop');
-  assert.ok(shop.includes('MRP ₹20') && shop.includes('MRP ₹50'));
+  assert.ok(shop.includes('MRP ₹40') && shop.includes('MRP ₹70'));
   for (const path of ['/contact', '/phool-mitra', '/shop']) assert.ok(documents.get(path).includes('name="consent"'), path + ': consent control');
   assert.ok(!errors.includes('Error:') && !errors.includes('Unhandled'), errors);
   console.log(`Release checks passed: ${pages.length} pages, ${links.size} internal links, ${assets.size} image assets, SEO files, icons, 404, retired URLs and three safe API checks. No real messages sent.`);

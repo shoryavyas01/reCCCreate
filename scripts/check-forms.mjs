@@ -27,6 +27,7 @@ const sheet = { sheetConfigured: true, saveToSheet: async (form, data) => { call
 const load = loader({ '@/lib/sheet': sheet, '@/lib/data': { getProducts: async () => ({ data: products }) } });
 const { catalogueProducts: products } = load('src/lib/catalogue.ts');
 const contact = load('src/lib/contact.ts');
+const productLogic = load('src/lib/products.ts');
 const order = load('src/lib/order.ts');
 const phool = load('src/lib/phoolMitra.ts');
 const contactInput = { name: 'Release check', email: 'check@example.com', phone: '', role: 'Buyer', topic: 'Buying', product: 'kesar-kyari', message: 'Please share product availability.', consent: 'on' };
@@ -41,7 +42,14 @@ for (const product of contact.contactProducts) assert.ok(contact.validateContact
 for (const change of [{ email: 'invalid' }, { product: '' }, { product: 'unknown' }, { message: 'short' }, { botcheck: 'spam' }]) assert.ok(contact.validateContact({ ...contactInput, ...change }).error);
 assert.equal(contact.validateContact({ ...contactInput, topic: 'Partnering' }).data.product, '');
 const validatedOrder = order.validateOrder({ ...orderInput, price: '1', total: '1' }, products).data;
-assert.equal(validatedOrder.total, '40', 'Order total must use server catalogue prices');
+assert.equal(validatedOrder.total, '80', 'Order total must use the revised server catalogue price');
+assert.equal(productLogic.normaliseProduct({ ...products[0], name: 'Gulal', price_inr: 20, size: 'Old size' }).price_inr, 60);
+assert.equal(productLogic.normaliseProduct({ ...products[0], name: 'Gulal', price_inr: 20, size: 'Old size' }).size, '200 g pouch');
+assert.equal(productLogic.normaliseProduct({ ...products[0], name: 'Manure', type: 'compost', price_inr: 50, size: 'Old size' }).price_inr, 70);
+assert.equal(productLogic.normaliseProduct({ ...products[0], name: 'Manure', type: 'compost', price_inr: 50, size: 'Old size' }).size, '1,000 g pouch');
+assert.equal(productLogic.normaliseProduct({ ...products[0], name: 'Rangoli Colour', price_inr: 20, size: 'Old size' }).price_inr, 40);
+assert.equal(productLogic.productDisplayName('Gulal'), 'Gulal', 'Gulal must remain distinct from the legacy rangoli-colour category');
+assert.equal(productLogic.productTypeLabel('gulaal', 'Gulal'), 'Gulal');
 for (const quantity of ['0', '-1', '1.5', '101', 'NaN']) assert.ok(order.validateOrder({ ...orderInput, quantity }, products).error);
 assert.ok(order.validateOrder({ ...orderInput, phone: '----------' }, products).error);
 assert.ok(order.validateOrder(orderInput, products.map((p) => ({ ...p, in_stock: false }))).error);
@@ -67,10 +75,10 @@ for (const [file, input, form] of [['contact', contactInput, 'contact'], ['order
 }
 const contactRoute = load('src/app/api/contact/route.ts');
 assert.equal((await contactRoute.POST(request(contact.validateContact(contactInput).data))).status, 200);
-assert.match(calls.at(-1).data.topic, /Kesar Kyari.*₹20/);
+assert.match(calls.at(-1).data.topic, /Kesar Kyari.*₹40/);
 const draft = new URL(contact.contactDraft(contact.validateContact({ ...contactInput, message: 'Flowers & colours?\nThank you.' }).data));
 assert.equal(draft.protocol, 'mailto:');
-assert.match(draft.searchParams.get('body'), /Kesar Kyari.*₹20/);
+assert.match(draft.searchParams.get('body'), /Kesar Kyari.*₹40/);
 assert.match(draft.searchParams.get('body'), /Flowers & colours\?\nThank you\./);
 // Real delivery helper: validate script version and never repeat an uncertain POST.
 let posts = 0;
